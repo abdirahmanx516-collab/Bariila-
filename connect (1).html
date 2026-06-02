@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARIILA Gaming Store HD</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{
+background:radial-gradient(circle at top,#111,#000);
+color:white;
+overflow-x:hidden;
+}
+
+/* Glow background */
+body::before{
+content:"";
+position:fixed;
+width:300px;height:300px;
+background:gold;
+filter:blur(160px);
+top:10%;left:20%;
+opacity:0.15;
+animation:move 6s infinite alternate;
+}
+@keyframes move{
+from{transform:translate(0,0);}
+to{transform:translate(200px,150px);}
+}
+
+header{
+text-align:center;
+padding:25px;
+border-bottom:1px solid rgba(255,215,0,0.2);
+}
+.logo{
+font-size:45px;
+color:gold;
+text-shadow:0 0 20px gold;
+font-weight:bold;
+}
+
+.hero{
+text-align:center;
+padding:20px;
+}
+.hero h1{font-size:36px;}
+.hero p{color:#aaa;}
+
+.form-box{
+width:90%;
+max-width:600px;
+margin:20px auto;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:15px;
+border:1px solid rgba(255,215,0,0.2);
+}
+
+input,select{
+width:100%;
+padding:14px;
+margin-top:10px;
+background:#111;
+color:white;
+border:1px solid #333;
+border-radius:10px;
+}
+
+.section-title{
+text-align:center;
+margin:25px 0;
+color:gold;
+text-shadow:0 0 10px gold;
+}
+
+.packages{
+width:90%;
+max-width:1000px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(8px);
+padding:20px;
+border-radius:15px;
+border:1px solid rgba(255,215,0,0.15);
+transition:0.3s;
+}
+.card:hover{transform:scale(1.05);}
+
+.card h3{color:gold;}
+
+.buy{
+width:100%;
+padding:12px;
+background:linear-gradient(90deg,gold,#ffcc00);
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+.buy:hover{box-shadow:0 0 15px gold;}
+
+footer{
+text-align:center;
+padding:25px;
+color:#777;
+margin-top:30px;
+}
+
+/* PAYMENT MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#111;
+padding:20px;
+border-radius:15px;
+width:90%;
+max-width:400px;
+border:1px solid gold;
+text-align:center;
+}
+
+.close{
+float:right;
+cursor:pointer;
+color:red;
+font-size:20px;
+}
+
+.copy-btn{
+margin-top:10px;
+padding:10px;
+background:gold;
+border:none;
+cursor:pointer;
+border-radius:10px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">BARIILA</div>
+<p>PUBG UC & eFootball Store</p>
+</header>
+
+<section class="hero">
+<h1>🔥 Top Up Instantly</h1>
+<p>Fast • Safe • Trusted</p>
+</section>
+
+<div class="form-box">
+<label>Country</label>
+<select id="country">
+<option>Somalia</option>
+<option>Kenya</option>
+<option>Djibouti</option>
+<option>Ethiopia</option>
+</select>
+
+<label>PUBG ID</label>
+<input type="number" id="pubgId" placeholder="Enter PUBG ID">
+</div>
+
+<h2 class="section-title">🎮 PUBG UC</h2>
+<div class="packages">
+
+<div class="card">
+<h3>60 UC</h3><p>$1.10</p>
+<button class="buy" onclick="order('PUBG','60 UC','$1.10')">Buy</button>
+</div>
+
+<div class="card">
+<h3>350 UC</h3><p>$5</p>
+<button class="buy" onclick="order('PUBG','350 UC','$5')">Buy</button>
+</div>
+
+<div class="card">
+<h3>1800 UC</h3><p>$27</p>
+<button class="buy" onclick="order('PUBG','1800 UC','$27')">Buy</button>
+</div>
+
+<div class="card">
+<h3>3600 UC</h3><p>$57</p>
+<button class="buy" onclick="order('PUBG','3600 UC','$57')">Buy</button>
+</div>
+
+</div>
+
+<h2 class="section-title">⚽ eFootball Coins</h2>
+<div class="packages">
+
+<div class="card">
+<h3>130 Coins</h3><p>$1.50</p>
+<button class="buy" onclick="order('eFootball','130 Coins','$1.50')">Buy</button>
+</div>
+
+<div class="card">
+<h3>550 Coins</h3><p>$5.50</p>
+<button class="buy" onclick="order('eFootball','550 Coins','$5.50')">Buy</button>
+</div>
+
+<div class="card">
+<h3>1040 Coins</h3><p>$10.50</p>
+<button class="buy" onclick="order('eFootball','1040 Coins','$10.50')">Buy</button>
+</div>
+
+<div class="card">
+<h3>2130 Coins</h3><p>$20.50</p>
+<button class="buy" onclick="order('eFootball','2130 Coins','$20.50')">Buy</button>
+</div>
+
+</div>
+
+<!-- PAYMENT SECTION -->
+<div class="form-box" style="text-align:center;">
+<h2 style="color:gold;">💳 Payment Methods</h2>
+<p>E-Dahab Number:</p>
+<h3 id="edahab">623520237</h3>
+
+<button class="copy-btn" onclick="copyNumber()">📋 Copy Number</button>
+<button class="copy-btn" onclick="openPayment()">💰 Pay Now</button>
+</div>
+
+<footer>
+© BARIILA Gaming Store | E-Dahab: 623520237
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">×</span>
+<h3 style="color:gold;">💳 Payment Instructions</h3>
+<p>Send money to:</p>
+<h2>623520237</h2>
+<p>After payment, contact us on WhatsApp</p>
+<button class="copy-btn" onclick="copyNumber()">Copy Number</button>
+</div>
+</div>
+
+<script>
+function order(game,pack,price){
+let country=document.getElementById("country").value;
+let pubgId=document.getElementById("pubgId").value;
+
+let msg=`🔥 BARIILA ORDER
+
+Country: ${country}
+PUBG ID: ${pubgId}
+Game: ${game}
+Package: ${pack}
+Price: ${price}`;
+
+window.open("https://wa.me/252613520237?text="+encodeURIComponent(msg),"_blank");
+}
+
+function copyNumber(){
+navigator.clipboard.writeText("623520237");
+alert("E-Dahab number copied!");
+}
+
+function openPayment(){
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
